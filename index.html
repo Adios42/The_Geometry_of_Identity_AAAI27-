@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Geometry of Identity · AAAI 2027</title>
+  <meta name="description" content="Geometry-anchored instance segmentation that assigns a discrete identity to every Gaussian of a 3D Gaussian Splatting scene, including occluded and interior Gaussians.">
+  <meta name="theme-color" content="#0b0b0e">
+  <!-- Social previews (absolute URLs of the GitHub Pages deployment) -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://adios42.github.io/The_Geometry_of_Identity_AAAI27-/">
+  <meta property="og:title" content="The Geometry of Identity: Geometry-Anchored Instance Segmentation for Every Gaussian">
+  <meta property="og:description" content="An identity for every Gaussian, including occluded and interior ones. AAAI 2027.">
+  <meta property="og:image" content="https://adios42.github.io/The_Geometry_of_Identity_AAAI27-/static/img/og.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://adios42.github.io/The_Geometry_of_Identity_AAAI27-/static/img/og.jpg">
+  <link rel="icon" type="image/svg+xml" href="static/img/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;0,900;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="static/css/style.css">
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+
+<nav class="nav" aria-label="Sections">
+  <div class="container">
+    <a class="brand" href="#top">The Geometry of Identity</a>
+    <div class="links">
+      <a href="#video">Video</a>
+      <a href="#motivation">Motivation</a>
+      <a href="#method">Method</a>
+      <a href="#viewer">3D Viewer</a>
+      <a href="#results">Results</a>
+      <a href="#bibtex">BibTeX</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="container">
+    <span class="venue">AAAI 2027</span>
+    <h1>The Geometry of Identity</h1>
+    <p class="subtitle">Geometry-Anchored Instance Segmentation for Every Gaussian</p>
+    <div class="authors">
+      <span>Jinwoo Lee<sup>*</sup></span>
+      <span>Suin Lee<sup>*</sup></span>
+      <span>Hyunjung Shim<sup>†</sup></span>
+    </div>
+    <div class="affil">KAIST AI</div>
+    <div class="notes"><sup>*</sup>Equal contribution &nbsp;·&nbsp; <sup>†</sup>Corresponding author</div>
+
+    <div class="buttons">
+      <!-- To enable a link: set href and remove the "soon" class and the tag span. -->
+      <a class="btn soon" href="#" aria-disabled="true" title="Coming soon">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg>
+        Paper <span class="tag">soon</span></a>
+      <a class="btn soon" href="#" aria-disabled="true" title="Coming soon">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4z"/><path d="M8 9l4 3-4 3M13 15h3"/></svg>
+        arXiv <span class="tag">soon</span></a>
+      <a class="btn soon" href="#" aria-disabled="true" title="Coming soon">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg>
+        Code <span class="tag">soon</span></a>
+      <a class="btn primary" href="#video">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z" fill="currentColor"/></svg>
+        Video</a>
+      <a class="btn" href="#bibtex">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4c-2 0-3 1-3 3v2c0 1.5-1 2.5-2 3 1 .5 2 1.5 2 3v2c0 2 1 3 3 3M16 4c2 0 3 1 3 3v2c0 1.5 1 2.5 2 3-1 .5-2 1.5-2 3v2c0 2-1 3-3 3"/></svg>
+        BibTeX</a>
+    </div>
+
+    <div class="overview">
+      <span class="kicker">Overview</span>
+      <h2>An identity for every Gaussian, not only for every pixel</h2>
+      <div class="tldr">
+        <strong>TL;DR</strong>
+        Rendered 2D masks only check what is visible. Without identity completion, 31–66% of the Gaussians carry no identity,
+        yet rendered 2D mIoU changes by at most 0.02. We lift 2D masks with geometry instead of rendering weights, align
+        identities across views through the Gaussians themselves, and complete the identity of every remaining Gaussian,
+        including occluded and interior ones.
+      </div>
+    </div>
+
+    <div class="teaser">
+      <video src="static/video/teaser.mp4" poster="static/img/teaser_poster.jpg" autoplay muted loop playsinline preload="auto"
+             aria-label="Teaser: a 360-degree turn showing rendered RGB, instance segmentation, per-Gaussian identities and depth, followed by object removal, exchange and replacement"></video>
+    </div>
+    <p class="caption">From understanding to interaction. Every Gaussian carries a discrete identity, so one click selects an object
+      and removes, exchanges or replaces it as <b>one complete set of Gaussians</b>.</p>
+  </div>
+</header>
+
+<main>
+
+<section id="video">
+  <div class="container">
+    <span class="kicker">Video</span>
+    <h2>Demo video</h2>
+    <div class="video-frame">
+      <video controls preload="none" playsinline poster="static/img/demo_poster.jpg" src="static/video/demo.mp4"
+             aria-label="Demo video, 3 minutes 14 seconds, captions burned in, no audio"></video>
+    </div>
+  </div>
+</section>
+
+<section id="motivation">
+  <div class="container">
+    <span class="kicker">Motivation</span>
+    <h2>What rendered masks cannot see</h2>
+    <p class="lead">Our model with and without identity completion on the Mip-NeRF360 counter scene. Both share the same
+      Gaussians; only their per-Gaussian labels differ.</p>
+
+    <div class="seg" role="group" aria-label="What to show" id="mot-modes">
+      <button type="button" data-mode="2d" aria-pressed="true">Rendered 2D masks</button>
+      <button type="button" data-mode="3d" aria-pressed="false">Per-Gaussian labels</button>
+      <button type="button" data-mode="zoom" aria-pressed="false">Close-up: unlabeled Gaussians</button>
+    </div>
+
+    <div class="pair">
+      <div class="panel">
+        <div class="lab">Without identity completion</div>
+        <div class="shot">
+          <img class="on" data-mode="2d" src="static/img/motivation/2d_wo.webp" alt="Rendered 2D instance masks without identity completion">
+          <img data-mode="3d" src="static/img/motivation/3d_wo.webp" alt="Per-Gaussian labels without completion: many gray, unlabeled Gaussians" loading="lazy">
+          <img data-mode="zoom" src="static/img/motivation/zoom_wo.webp" alt="Close-up of the unlabeled Gaussians of the pitcher and bowl, all gray" loading="lazy">
+          <span class="badge x" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></span>
+        </div>
+      </div>
+      <div class="panel w">
+        <div class="lab">With identity completion</div>
+        <div class="shot">
+          <img class="on" data-mode="2d" src="static/img/motivation/2d_w.webp" alt="Rendered 2D instance masks with identity completion">
+          <img data-mode="3d" src="static/img/motivation/3d_w.webp" alt="Per-Gaussian labels with completion: every Gaussian colored by its instance" loading="lazy">
+          <img data-mode="zoom" src="static/img/motivation/zoom_w.webp" alt="Close-up: the same Gaussians now labeled as the pitcher (yellow) and the bowl (green)" loading="lazy">
+          <span class="badge o" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="6.5"/></svg></span>
+        </div>
+      </div>
+    </div>
+    <p class="mot-caption" id="mot-caption" aria-live="polite">Rendered 2D masks look almost the same with and without identity completion.</p>
+    <div class="legend" id="mot-legend" hidden>
+      <span><span class="dots"><i style="background:#e0559b"></i><i style="background:#3fb6e8"></i><i style="background:#f0c63a"></i><i style="background:#56c26a"></i></span>&nbsp; labeled (one color per instance)</span>
+      <span><i class="gray"></i> unlabeled</span>
+    </div>
+
+    <h3>Across eight scenes</h3>
+    <p class="sub">Identity completion labels <b>31–66%</b> of all Gaussians, yet rendered 2D mIoU changes by <b class="acc">at most 0.02</b>.</p>
+    <div class="tbl-wrap">
+      <table class="s4">
+        <thead>
+          <tr><th rowspan="2">Scene</th><th rowspan="2" class="l">Gaussians labeled by completion</th><th colspan="3">Rendered 2D mIoU</th></tr>
+          <tr><th>w/o comp.</th><th>w/ comp.</th><th>Δ</th></tr>
+        </thead>
+        <tbody id="s4-body"></tbody>
+      </table>
+    </div>
+    <p class="note">Supplementary Table S4. Upper block: LERF-Mask; lower block: Mip-NeRF360.</p>
+  </div>
+</section>
+
+<section id="method">
+  <div class="container">
+    <span class="kicker">Method</span>
+    <h2>Lifting noisy 2D masks into an identity for every Gaussian</h2>
+    <figure class="figure-card" id="fig-card">
+      <a class="fig-spot" href="static/img/method_overview.webp" target="_blank" rel="noopener">
+        <img class="fig-base" src="static/img/method_overview.webp" alt="Method overview: scene representation, geometry-aware 2D pixel to 3D Gaussian correspondence, evidence-guided lifting, and in-scene identity completion" loading="lazy">
+        <img class="fig-focus" src="static/img/method_overview.webp" alt="" aria-hidden="true" loading="lazy">
+      </a>
+      <span class="fig-shade" aria-hidden="true"></span>
+    </figure>
+    <p class="note fig-hint">Hover over or tap a step below to highlight its part of the figure.</p>
+    <div class="stages">
+      <div class="stage"><span class="num">1</span><h4>Discrete identity per Gaussian</h4>
+        <p>Each Gaussian stores an integer instance label, or none while unassigned. Masks are rendered by taking the argmax
+          over per-identity weights, so features never blend across objects and no clustering is needed.</p></div>
+      <div class="stage"><span class="num">2</span><h4>Geometry-guided pixel–Gaussian correspondence</h4>
+        <p>Rendered median depth anchors each mask pixel to a thin shell of K = 7 surface Gaussians, so 2D evidence lands on
+          the object surface instead of on whichever Gaussians dominate the color.</p></div>
+      <div class="stage"><span class="num">3</span><h4>Evidence-guided lifting</h4>
+        <p>Current Gaussian labels are rendered into every view to align its inconsistent mask IDs by IoU matching.
+          Multi-view evidence is accumulated per Gaussian, and only well-supported identities are committed.</p></div>
+      <div class="stage"><span class="num">4</span><h4>In-scene identity completion</h4>
+        <p>An entropy gate keeps decisive seed Gaussians. A per-scene classifier trained on the seeds then predicts
+          identities for the remaining query Gaussians, including occluded and interior ones.</p></div>
+    </div>
+
+    <h3>Identity completion, step by step</h3>
+    <p class="sub">Per-Gaussian labels on the Mip-NeRF360 counter scene, drawn as points.</p>
+    <div class="comp">
+      <div class="video-frame comp-video">
+        <video id="comp-video" data-src="static/video/completion.mp4" poster="static/img/completion_poster.jpg" muted loop playsinline preload="none"
+               aria-label="Identity completion on the counter scene"></video>
+      </div>
+      <ol class="steps" id="comp-steps">
+        <li data-t="0"><span class="st">67%</span><span class="tt">Labeled by 2D masks</span>
+          <p>Gaussians that the multi-view 2D masks reach receive an identity during lifting (seed Gaussians).</p></li>
+        <li data-t="3.73" class="dim"><span class="st">33%</span><span class="tt">Hidden from 2D masks</span>
+          <p>Occluded and interior Gaussians that no mask ever labels (query Gaussians), shown alone in gray.</p></li>
+        <li data-t="7.27"><span class="st">→ 100%</span><span class="tt">Identity completion</span>
+          <p>A per-scene classifier trained on the labeled Gaussians predicts their identities from 3D position and color.</p></li>
+        <li data-t="11.27"><span class="st">100%</span><span class="tt">Every Gaussian labeled</span>
+          <p>Labeled and completed Gaussians together.</p></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section id="viewer">
+  <div class="container">
+    <span class="kicker">Interactive</span>
+    <h2>Explore the identity of every Gaussian</h2>
+    <p class="lead">Each point is one Gaussian of our reconstruction. Switch between RGB and identities, compare with the
+      labels before completion, and click an object to select, remove or isolate it.</p>
+
+    <div class="viewer" id="viewer3d">
+      <div class="viewer-bar">
+        <div class="seg" role="group" aria-label="Scene" id="v-scenes"></div>
+        <div class="seg" role="group" aria-label="Color mode" id="v-modes">
+          <button type="button" data-mode="0" aria-pressed="false">RGB</button>
+          <button type="button" data-mode="1" aria-pressed="true">Identity</button>
+          <button type="button" data-mode="2" aria-pressed="false">Without completion</button>
+        </div>
+      </div>
+      <div class="viewer-stage" id="v-stage">
+        <div class="viewer-load" id="v-load">
+          <div><div class="load-text">Loading Gaussians…</div><div class="progress"><i id="v-prog"></i></div></div>
+        </div>
+        <div class="viewer-legend" id="v-legend"></div>
+        <div class="viewer-hint">Drag to orbit · scroll or pinch to zoom · right-drag to pan · click an object</div>
+      </div>
+      <div class="viewer-foot">
+        <div class="sel-info" id="v-info">Click an object to select it.</div>
+        <div class="actions">
+          <button type="button" data-act="remove" disabled>Remove</button>
+          <button type="button" data-act="isolate" disabled>Isolate</button>
+          <button type="button" data-act="clear" disabled>Deselect</button>
+          <button type="button" data-act="restore" disabled>Restore all</button>
+          <button type="button" data-act="reset">Reset view</button>
+        </div>
+      </div>
+    </div>
+    <p class="note">Points are drawn as opaque disks. Each scene is cropped around its center, and the larger scenes are
+      randomly subsampled to 500k Gaussians.</p>
+  </div>
+</section>
+
+<section id="results">
+  <div class="container">
+    <span class="kicker">Results</span>
+    <h2>State of the art in 2D, and directly in 3D</h2>
+
+    <h3 class="first">Rendered segmentation vs. baselines</h3>
+    <p class="sub">Drag the slider to compare Ours with each baseline.</p>
+    <div class="cmp-layout">
+      <div class="scene-list" id="cmp-scenes" role="group" aria-label="Scene"></div>
+      <div>
+        <div class="cmp-top">
+          <div class="seg" role="group" aria-label="Baseline" id="cmp-methods">
+            <button type="button" data-m="gg" aria-pressed="true">Gaussian Grouping</button>
+            <button type="button" data-m="saga" aria-pressed="false">SAGA</button>
+            <button type="button" data-m="sf" aria-pressed="false">SemanticFoam</button>
+          </div>
+        </div>
+        <div class="compare" id="cmp">
+          <img class="base" id="cmp-ours" alt="Ours">
+          <div class="over"><img id="cmp-base" alt="Baseline"></div>
+          <div class="handle" aria-hidden="true"></div>
+          <span class="tag l">Ours</span><span class="tag r" id="cmp-tag">Gaussian Grouping</span>
+          <input type="range" min="0" max="100" value="50" step="0.1" aria-label="Comparison slider: left Ours, right baseline">
+        </div>
+        <div class="cmp-desc">
+          <img id="cmp-input" alt="Input view">
+          <div><div class="cmp-scene" id="cmp-scene"></div><p id="cmp-text"></p></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section id="bibtex">
+  <div class="container">
+    <span class="kicker">Citation</span>
+    <h2>BibTeX</h2>
+    <div class="bib">
+      <button type="button" class="copy" id="bib-copy">Copy</button>
+<pre id="bib-text">@inproceedings{lee2027geometry,
+  title     = {The Geometry of Identity: Geometry-Anchored Instance Segmentation for Every Gaussian},
+  author    = {Lee, Jinwoo and Lee, Suin and Shim, Hyunjung},
+  booktitle = {Proceedings of the AAAI Conference on Artificial Intelligence},
+  year      = {2027}
+}</pre>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <span>Jinwoo Lee, Suin Lee, Hyunjung Shim · KAIST AI · AAAI 2027</span>
+    <a href="#top">Back to top ↑</a>
+  </div>
+</footer>
+
+<script src="static/js/main.js"></script>
+<script type="module" src="static/js/viewer.js"></script>
+</body>
+</html>
