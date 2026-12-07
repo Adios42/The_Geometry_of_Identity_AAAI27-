@@ -1,15 +1,13 @@
 # The Geometry of Identity — project page
 
 Static project page for *The Geometry of Identity: Geometry-Anchored Instance Segmentation for Every Gaussian* (AAAI 2027).
-Plain HTML/CSS/JS, no build step. The 3D viewer loads three.js 0.160.0 from jsDelivr.
+Plain HTML/CSS/JS, no build step.
 
 ## Preview locally
 
 ```bash
 python3 -m http.server 8000      # then open http://localhost:8000
 ```
-
-Open the page through a server, not as a `file://` path: the viewer fetches its point data with `fetch()`.
 
 ## Deploy on GitHub Pages
 
@@ -35,11 +33,3 @@ GitHub Pages does not serve Git LFS files, so keep every file as a normal commit
 | `static/video/completion.mp4` | identity completion on the counter scene |
 | `static/img/motivation/` | counter scene with / without completion: rendered 2D masks, per-Gaussian labels, close-up |
 | `static/img/compare/<scene>/` | input, ours and baseline crops for the comparison slider |
-| `static/pcd/` | viewer data, one file per scene plus `scenes.json` |
-
-### Viewer data format
-
-Each `static/pcd/<scene>.bin` holds *N* Gaussians (little endian, structure of arrays):
-`uint16 position[3N]` quantized to the `lo`/`hi` box in `scenes.json` · `uint16 idFull[N]` (identity with completion) ·
-`uint16 idSeed[N]` (identity without completion, 0 = unlabeled) · `uint8 rgb[3N]` · `uint8 size[N]` (log-quantized disk diameter, range `size_log`).
-Coordinates are centered on the point the training cameras look at, with +Y up. Each scene is cropped around its center; counter, kitchen and room are randomly subsampled to 500k Gaussians.

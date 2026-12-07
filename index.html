@@ -19,14 +19,6 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;0,900;1,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="static/css/style.css">
-  <script type="importmap">
-    {
-      "imports": {
-        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
-        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
-      }
-    }
-  </script>
 </head>
 <body>
 
@@ -37,7 +29,6 @@
       <a href="#video">Video</a>
       <a href="#motivation">Motivation</a>
       <a href="#method">Method</a>
-      <a href="#viewer">3D Viewer</a>
       <a href="#results">Results</a>
       <a href="#bibtex">BibTeX</a>
     </div>
@@ -212,45 +203,6 @@
   </div>
 </section>
 
-<section id="viewer">
-  <div class="container">
-    <span class="kicker">Interactive</span>
-    <h2>Explore the identity of every Gaussian</h2>
-    <p class="lead">Each point is one Gaussian of our reconstruction. Switch between RGB and identities, compare with the
-      labels before completion, and click an object to select, remove or isolate it.</p>
-
-    <div class="viewer" id="viewer3d">
-      <div class="viewer-bar">
-        <div class="seg" role="group" aria-label="Scene" id="v-scenes"></div>
-        <div class="seg" role="group" aria-label="Color mode" id="v-modes">
-          <button type="button" data-mode="0" aria-pressed="false">RGB</button>
-          <button type="button" data-mode="1" aria-pressed="true">Identity</button>
-          <button type="button" data-mode="2" aria-pressed="false">Without completion</button>
-        </div>
-      </div>
-      <div class="viewer-stage" id="v-stage">
-        <div class="viewer-load" id="v-load">
-          <div><div class="load-text">Loading Gaussians…</div><div class="progress"><i id="v-prog"></i></div></div>
-        </div>
-        <div class="viewer-legend" id="v-legend"></div>
-        <div class="viewer-hint">Drag to orbit · scroll or pinch to zoom · right-drag to pan · click an object</div>
-      </div>
-      <div class="viewer-foot">
-        <div class="sel-info" id="v-info">Click an object to select it.</div>
-        <div class="actions">
-          <button type="button" data-act="remove" disabled>Remove</button>
-          <button type="button" data-act="isolate" disabled>Isolate</button>
-          <button type="button" data-act="clear" disabled>Deselect</button>
-          <button type="button" data-act="restore" disabled>Restore all</button>
-          <button type="button" data-act="reset">Reset view</button>
-        </div>
-      </div>
-    </div>
-    <p class="note">Points are drawn as opaque disks. Each scene is cropped around its center, and the larger scenes are
-      randomly subsampled to 500k Gaussians.</p>
-  </div>
-</section>
-
 <section id="results">
   <div class="container">
     <span class="kicker">Results</span>
@@ -311,6 +263,5 @@
 </footer>
 
 <script src="static/js/main.js"></script>
-<script type="module" src="static/js/viewer.js"></script>
 </body>
 </html>

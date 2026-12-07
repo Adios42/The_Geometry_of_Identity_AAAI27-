@@ -234,48 +234,6 @@ table.s4 th.l { text-align: left; }
 .steps p { margin: 4px 0 0; color: var(--sub); font-size: 14.5px; line-height: 1.5; }
 @media (max-width: 900px) { .comp { grid-template-columns: 1fr; } }
 
-/* ---------------------------------------------------------------- 3D viewer */
-.viewer { border: 1px solid var(--line); border-radius: 18px; overflow: hidden; background: var(--bg); }
-.viewer-bar, .viewer-foot {
-  display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between;
-  padding: 10px 12px; background: var(--card);
-}
-.viewer-bar { border-bottom: 1px solid var(--line); }
-.viewer-foot { border-top: 1px solid var(--line); min-height: 60px; }
-.viewer-stage { position: relative; height: min(66vh, 620px); min-height: 360px; cursor: grab; touch-action: none; }
-.viewer-stage:active { cursor: grabbing; }
-.viewer-stage canvas { position: absolute; inset: 0; width: 100% !important; height: 100% !important; }
-.viewer-load { position: absolute; inset: 0; display: grid; place-items: center; color: var(--sub); font-size: 15px; z-index: 2; background: var(--bg); transition: opacity 0.3s; }
-.viewer-load.hide { opacity: 0; pointer-events: none; }
-.viewer-load .load-text { text-align: center; margin-bottom: 10px; }
-.progress { width: 220px; height: 4px; background: var(--line-2); border-radius: 2px; overflow: hidden; }
-.progress i { display: block; height: 100%; width: 0; background: var(--acc); transition: width 0.15s; }
-.viewer-hint { position: absolute; left: 14px; bottom: 12px; color: var(--muted); font-size: 13px; pointer-events: none; z-index: 1; }
-.viewer-legend {
-  position: absolute; right: 12px; top: 12px; z-index: 1; pointer-events: none;
-  background: rgba(12, 12, 14, 0.72); border: 1px solid var(--line); border-radius: 10px;
-  padding: 7px 11px; font-size: 13px; color: var(--text-2);
-}
-.viewer-legend:empty { display: none; }
-.viewer-legend .row { display: flex; align-items: center; gap: 8px; }
-.viewer-legend i { display: inline-block; width: 11px; height: 11px; border-radius: 50%; }
-.sel-info { color: var(--sub); font-size: 15px; display: flex; align-items: center; gap: 10px; min-width: 0; }
-.sel-info .sw { width: 16px; height: 16px; border-radius: 50%; border: 2px solid #fff; flex: none; }
-.sel-info b { color: var(--text); }
-.actions { display: flex; gap: 6px; flex-wrap: wrap; }
-.actions button {
-  appearance: none; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer;
-  color: var(--text); background: var(--card-2); border: 1px solid var(--line-2); border-radius: 999px; padding: 7px 14px;
-}
-.actions button:hover:not(:disabled) { border-color: var(--acc); }
-.actions button[data-act="remove"]:not(:disabled) { background: var(--acc); color: var(--on-acc); border-color: var(--acc); }
-.actions button:disabled { opacity: 0.38; cursor: default; }
-.viewer-error { padding: 30px; text-align: center; color: var(--sub); }
-@media (max-width: 640px) {
-  .viewer-stage { height: 62vh; }
-  .viewer-hint { display: none; }
-}
-
 /* ---------------------------------------------------------------- comparison slider */
 .cmp-layout { display: grid; grid-template-columns: 210px minmax(0, 1fr); gap: 20px; align-items: start; }
 .scene-list { display: flex; flex-direction: column; gap: 8px; }
@@ -338,7 +296,6 @@ table.s4 th.l { text-align: left; }
   .seg { flex-wrap: nowrap; overflow-x: auto; max-width: 100%; scrollbar-width: none; }
   .seg::-webkit-scrollbar { display: none; }
   .seg button { flex: none; padding: 8px 13px; }
-  .viewer-bar .seg { width: 100%; }
   section { padding: 64px 0; }
   h3 { margin-top: 48px; }
 }
